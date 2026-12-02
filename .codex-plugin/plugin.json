@@ -1,0 +1,15 @@
+{
+  "name": "comprehension-koans",
+  "version": "0.1.0",
+  "description": "Teach the mental models behind a change through adaptive code questions.",
+  "author": { "name": "U2i" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Comprehension Koans",
+    "shortDescription": "Adaptive code questions that teach the models behind a change",
+    "longDescription": "When an agent presents a non-trivial change, it teaches the mental models the change depends on through short code questions that adapt to your answers, and keeps a per-user ledger of what you already understand.",
+    "developerName": "U2i",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive"]
+  }
+}

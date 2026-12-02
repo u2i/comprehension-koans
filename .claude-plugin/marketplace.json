@@ -1,0 +1,11 @@
+{
+  "name": "comprehension-koans",
+  "owner": { "name": "U2i" },
+  "plugins": [
+    {
+      "name": "comprehension-koans",
+      "source": "./",
+      "description": "Teach the mental models behind a change through adaptive code questions."
+    }
+  ]
+}
