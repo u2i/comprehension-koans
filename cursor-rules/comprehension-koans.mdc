@@ -22,8 +22,8 @@ The ledgers are plain Markdown files that record what the user already understan
 Each entry is one line with the model, its status, the date and where it came from:
 
 ```markdown
-- Oban jobs inserted inside Repo.transaction commit or roll back with it. solid, 2026-11-30, u2i/billing#412
-- Invoice sync retries are idempotent via external_id. untested, 2026-12-01, u2i/billing#418
+- A cache entry must be deleted after the database write, not before. solid, 2026-11-30, PR #412
+- Retried webhook deliveries are deduplicated by event ID. untested, 2026-12-01, PR #418
 ```
 
 Create the directory and files the first time you need to write to them. The user can edit them by hand, and their edits win.
@@ -49,15 +49,14 @@ Create the directory and files the first time you need to write to them. The use
 
 ## Example
 
-A Break question about [lib/billing/sync.ex:57](/abs/path/lib/billing/sync.ex:57):
+A Break question about [catalog/prices.py:31](/abs/path/catalog/prices.py:31):
 
-```elixir
-Repo.transaction(fn ->
-  invoice = Repo.insert!(changeset)
-  Oban.insert!(PushToQuickBooks.new(%{id: invoice.id}))
-end)
+```python
+def update_price(product_id, price):
+    db.update_product(product_id, price=price)
+    cache.delete(f"product:{product_id}")
 ```
 
-> If `Oban.insert!` moves after the transaction, what can happen that couldn't before, and what would the job see?
+> Swap the two lines. While a reader is fetching the same product, what can end up in the cache, and how long does it stay there?
 
-The model being tested is that the job and the invoice row commit together.
+The model being tested is that a reader can refill the cache with the old price if the cache is cleared before the write lands. Write questions in whatever language the change is in.
